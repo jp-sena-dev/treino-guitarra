@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0b0a0c;
+  --color-surface: #17151a;
+  --color-soft: #232027;
+  --color-ink: #f6f3f7;
+  --color-muted: #b3acb8;
+  --color-line: #34303a;
+  --color-outline: #77707e;
+
+  /* The only accent: main buttons, stars, combo and the selected level. */
+  --color-brand: #ff6b1a;
+  --color-on-brand: #140800;
+  --color-brand-soft: #3a1a08;
+
+  /* How a note was played. Never used for anything else. */
+  --color-on-time: #1fbf75;
+  --color-off-time: #ffd21f;
+
+  --color-danger: #ff9a91;
+  --color-danger-soft: #3e1512;
+
+  --animate-star: star 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  --animate-unlock: unlock 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-pop: pop 0.18s ease-out;
+
+  @keyframes star {
+    from {
+      opacity: 0;
+      transform: scale(0) rotate(-90deg);
+    }
+  }
+  @keyframes unlock {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.85);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(1.25);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-schibsted-grotesk), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
